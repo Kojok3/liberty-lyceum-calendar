@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Profile Dropdown</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 2rem;
+            background: #f8fafc;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s ease;
+            position: relative;
+            background: white;
+            border: 1px solid #e2e8f0;
+            width: fit-content;
+        }
+
+        .user-profile:hover {
+            background-color: #f1f5f9;
+        }
+
+        .user-profile:hover .profile-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .profile-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            min-width: 150px;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e5e7eb;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.2s ease;
+            z-index: 1000;
+            margin-top: 0.5rem;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: #374151;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            font-size: 0.875rem;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f3f4f6;
+        }
+
+        .dropdown-item.logout-item {
+            color: #dc2626;
+        }
+
+        .dropdown-item.logout-item:hover {
+            background-color: #fef2f2;
+        }
+
+        .dropdown-item i {
+            width: 1rem;
+            text-align: center;
+            opacity: 0.7;
+        }
+
+        .dropdown-item:first-child {
+            border-radius: 0.5rem 0.5rem 0 0;
+        }
+
+        .dropdown-item:last-child {
+            border-radius: 0 0 0.5rem 0.5rem;
+        }
+
+        .test-info {
+            background: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-info">
+        <h3>Profile Dropdown Test</h3>
+        <p>This is a test page to verify the profile dropdown functionality.</p>
+        <p><strong>Instructions:</strong></p>
+        <ul>
+            <li>Click on the profile image/username below</li>
+            <li>The dropdown should appear with a "Sign Out" option</li>
+            <li>You can also hover over the profile to see the dropdown</li>
+        </ul>
+    </div>
+
+    <div class="user-profile" id="userProfile">
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="User" class="profile-img">
+        <span>Admin User</span>
+        <i class="fas fa-chevron-down"></i>
+        
+        <div class="profile-dropdown" id="profileDropdown">
+            <div class="dropdown-item logout-item" onclick="alert('Sign out clicked!')">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Sign Out</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const userProfile = document.getElementById('userProfile');
+            const profileDropdown = document.getElementById('profileDropdown');
+            
+            // Initialize dropdown styles (backup)
+            if (profileDropdown) {
+                profileDropdown.style.position = 'absolute';
+                profileDropdown.style.top = '100%';
+                profileDropdown.style.right = '0';
+                profileDropdown.style.background = 'white';
+                profileDropdown.style.minWidth = '150px';
+                profileDropdown.style.borderRadius = '0.5rem';
+                profileDropdown.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.15)';
+                profileDropdown.style.border = '1px solid #e5e7eb';
+                profileDropdown.style.zIndex = '1000';
+                profileDropdown.style.marginTop = '0.5rem';
+                profileDropdown.style.opacity = '0';
+                profileDropdown.style.visibility = 'hidden';
+                profileDropdown.style.transform = 'translateY(-10px)';
+                profileDropdown.style.transition = 'all 0.2s ease';
+            }
+            
+            // Set user profile to relative positioning (backup)
+            if (userProfile) {
+                userProfile.style.position = 'relative';
+                userProfile.style.cursor = 'pointer';
+            }
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!userProfile.contains(e.target)) {
+                    profileDropdown.style.opacity = '0';
+                    profileDropdown.style.visibility = 'hidden';
+                    profileDropdown.style.transform = 'translateY(-10px)';
+                }
+            });
+            
+            // Show dropdown on click
+            userProfile.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const isVisible = profileDropdown.style.visibility === 'visible';
+                
+                if (isVisible) {
+                    profileDropdown.style.opacity = '0';
+                    profileDropdown.style.visibility = 'hidden';
+                    profileDropdown.style.transform = 'translateY(-10px)';
+                } else {
+                    profileDropdown.style.opacity = '1';
+                    profileDropdown.style.visibility = 'visible';
+                    profileDropdown.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liberty Lyceum - Academic Calendar 2025-2026 (Public View)</title>
+    <link rel="stylesheet" href="public-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Liberty Lyceum</span>
+                </div>
+                <h3>IB PYP Calendar</h3>
+                <p class="academic-year">2025 - 2026</p>
+                <div class="public-badge">
+                    <i class="fas fa-eye"></i>
+                    <span>Public View</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-item active">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Calendar</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Today</span>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-list"></i>
+                    <span>Events</span>
+                </div>
+            </nav>
+
+            <div class="color-legend">
+                <h4>Colour Code Key</h4>
+                <div class="legend-item">
+                    <div class="color-dot instructional"></div>
+                    <span>Instructional Weeks</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-dot vacation"></div>
+                    <span>Mid-term breaks / Vacations</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-dot holiday"></div>
+                    <span>Public Holidays</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-dot assessment"></div>
+                    <span>Assessments / Conferences</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-dot training"></div>
+                    <span>Teacher Training / PD</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-dot ib-events"></div>
+                    <span>IB Special Events</span>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>Academic Excellence Through International Education</p>
+                <div class="admin-access">
+                    <a href="login.html" class="admin-link" title="Administrator Access">
+                        <i class="fas fa-key"></i>
+                        <span>Admin Portal</span>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="calendar-header">
+                <div class="header-left">
+                    <button class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>Calendar</h1>
+                </div>
+                
+                <div class="header-center">
+                    <button class="nav-btn" id="prevMonth">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <h2 class="current-month" id="currentMonth">September 2025</h2>
+                    <button class="nav-btn" id="nextMonth">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="header-right">
+                    <div class="view-toggles">
+                        <button class="view-btn">Week</button>
+                        <button class="view-btn active">Month</button>
+                        <button class="view-btn">Year</button>
+                    </div>
+                    <div class="public-notice-header">
+                        <i class="fas fa-eye"></i>
+                        <span>Public View</span>
+                    </div>
+                    <a href="login.html" class="header-admin-link" title="Switch to Administrator Portal">
+                        <i class="fas fa-key"></i>
+                        <span>Admin</span>
+                    </a>
+                </div>
+            </header>
+
+            <div class="calendar-container">
+                <div class="calendar-grid month-view" id="monthView">
+                    <div class="calendar-header-row">
+                        <div class="day-header">Sun</div>
+                        <div class="day-header">Mon</div>
+                        <div class="day-header">Tue</div>
+                        <div class="day-header">Wed</div>
+                        <div class="day-header">Thu</div>
+                        <div class="day-header">Fri</div>
+                        <div class="day-header">Sat</div>
+                    </div>
+                    <div class="calendar-body" id="calendarBody">
+                        <!-- Calendar days will be generated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="calendar-grid week-view" id="weekView">
+                    <div class="week-header" id="weekHeader">
+                        <!-- Week header will be generated by JavaScript -->
+                    </div>
+                    <div class="week-body" id="weekBody">
+                        <!-- Week body will be generated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="year-view" id="yearView">
+                    <div class="year-container">
+                        <div class="year-header">
+                            <div class="year-title" id="yearTitle">2025</div>
+                            <div class="year-subtitle">Liberty Lyceum Academic Calendar</div>
+                        </div>
+                        <div class="months-grid" id="monthsGrid">
+                            <!-- Months will be generated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="today-view" id="todayView">
+                    <div class="today-container">
+                        <div class="today-header">
+                            <div class="today-date" id="todayDate">October 24</div>
+                            <div class="today-day" id="todayDay">Thursday</div>
+                            <div class="today-subtitle">Liberty Lyceum - Today's Schedule</div>
+                        </div>
+
+                        <div class="today-content">
+                            <div class="events-section">
+                                <div class="section-header">
+                                    <div class="section-icon events-icon">
+                                        <i class="fas fa-calendar-day"></i>
+                                    </div>
+                                    <div class="section-title">Today's Events</div>
+                                </div>
+                                <div class="today-events-list" id="todayEventsList">
+                                    <!-- Today's events will be populated here -->
+                                </div>
+                            </div>
+
+                            <div class="today-schedule">
+                                <div class="section-header">
+                                    <div class="section-icon schedule-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="section-title">Daily Schedule</div>
+                                </div>
+                                <div class="schedule-timeline" id="scheduleTimeline">
+                                    <!-- Schedule timeline will be populated here -->
+                                </div>
+                            </div>
+
+                            <div class="today-stats">
+                                <div class="section-header">
+                                    <div class="section-icon stats-icon">
+                                        <i class="fas fa-chart-bar"></i>
+                                    </div>
+                                    <div class="section-title">Today's Overview</div>
+                                </div>
+                                <div class="stats-grid" id="todayStatsGrid">
+                                    <!-- Stats will be populated here -->
+                                </div>
+                            </div>
+
+                            <div class="quick-actions">
+                                <div class="section-header">
+                                    <div class="section-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                    <div class="section-title">Quick Navigation</div>
+                                </div>
+                                <div class="actions-grid">
+                                    <div class="action-card" onclick="jumpToToday(); switchView('month');">
+                                        <div class="action-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                                            <i class="fas fa-calendar"></i>
+                                        </div>
+                                        <div class="action-content">
+                                            <div class="action-title">View Month</div>
+                                            <div class="action-description">See the full month calendar</div>
+                                        </div>
+                                    </div>
+                                    <div class="action-card" onclick="jumpToToday(); switchView('week');">
+                                        <div class="action-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">
+                                            <i class="fas fa-calendar-week"></i>
+                                        </div>
+                                        <div class="action-content">
+                                            <div class="action-title">View Week</div>
+                                            <div class="action-description">See this week's schedule</div>
+                                        </div>
+                                    </div>
+                                    <div class="action-card" onclick="switchView('year');">
+                                        <div class="action-icon" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+                                            <i class="fas fa-calendar-alt"></i>
+                                        </div>
+                                        <div class="action-content">
+                                            <div class="action-title">View Year</div>
+                                            <div class="action-description">See the full academic year</div>
+                                        </div>
+                                    </div>
+                                    <div class="action-card" onclick="switchView('events');">
+                                        <div class="action-icon" style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);">
+                                            <i class="fas fa-list"></i>
+                                        </div>
+                                        <div class="action-content">
+                                            <div class="action-title">All Events</div>
+                                            <div class="action-description">Browse all calendar events</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="events-view" id="eventsView">
+                    <div class="events-container">
+                        <div class="events-header">
+                            <div class="events-title">All Events</div>
+                            <div class="events-subtitle">Liberty Lyceum Academic Calendar - Complete Event List</div>
+                            
+                            <div class="events-controls">
+                                <div class="search-filter-group">
+                                    <div class="search-box">
+                                        <i class="fas fa-search search-icon"></i>
+                                        <input type="text" id="eventsSearch" class="search-input" placeholder="Search events...">
+                                    </div>
+                                    
+                                    <div class="filter-dropdown">
+                                        <button class="filter-button" id="filterButton">
+                                            <i class="fas fa-filter"></i>
+                                            <span>All Types</span>
+                                            <i class="fas fa-chevron-down"></i>
+                                        </button>
+                                        <div class="filter-menu" id="filterMenu">
+                                            <div class="filter-option selected" data-filter="all">
+                                                <span>All Types</span>
+                                            </div>
+                                            <div class="filter-option" data-filter="instructional">
+                                                <div class="color-dot instructional"></div>
+                                                <span>Instructional</span>
+                                            </div>
+                                            <div class="filter-option" data-filter="vacation">
+                                                <div class="color-dot vacation"></div>
+                                                <span>Vacations</span>
+                                            </div>
+                                            <div class="filter-option" data-filter="holiday">
+                                                <div class="color-dot holiday"></div>
+                                                <span>Holidays</span>
+                                            </div>
+                                            <div class="filter-option" data-filter="assessment">
+                                                <div class="color-dot assessment"></div>
+                                                <span>Assessments</span>
+                                            </div>
+                                            <div class="filter-option" data-filter="training">
+                                                <div class="color-dot training"></div>
+                                                <span>Training</span>
+                                            </div>
+                                            <div class="filter-option" data-filter="ib-events">
+                                                <div class="color-dot ib-events"></div>
+                                                <span>IB Events</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="events-actions">
+                                    <div class="view-toggle-group">
+                                        <button class="view-toggle active" data-view="list">
+                                            <i class="fas fa-list"></i>
+                                            List
+                                        </button>
+                                        <button class="view-toggle" data-view="grid">
+                                            <i class="fas fa-th"></i>
+                                            Grid
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="public-notice-events">
+                                        <i class="fas fa-eye"></i>
+                                        <span>Read Only</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="events-content">
+                            <div class="events-summary">
+                                <div class="events-count" id="eventsCount">Loading events...</div>
+                                <button class="clear-filters" id="clearFilters" style="display: none;">Clear Filters</button>
+                            </div>
+                            
+                            <div class="events-list active" id="eventsList">
+                                <!-- Events list will be populated here -->
+                            </div>
+                            
+                            <div class="events-grid" id="eventsGrid">
+                                <!-- Events grid will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Event Details Modal (Read-only) -->
+    <div class="modal-overlay" id="eventModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Event Details</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Event details will be populated here -->
+            </div>
+            <div class="modal-footer">
+                <div class="public-view-notice">
+                    <i class="fas fa-eye"></i>
+                    <span>Public View - Read Only</span>
+                </div>
+                <button class="btn btn-secondary" id="modalClose2">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="public-script.js"></script>
+</body>
+</html>

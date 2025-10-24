@@ -1,0 +1,254 @@
+/* Import main styles */
+@import url('styles.css');
+
+/* Public Portal Specific Overrides */
+
+/* Remove edit/add functionality styling */
+.add-event-btn, 
+.action-card,
+.btn-success,
+.settings-view {
+    display: none !important;
+}
+
+/* Public notice styling */
+.public-notice {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.5rem;
+    background: rgba(59, 130, 246, 0.1);
+    border-radius: 0.5rem;
+    color: #3b82f6;
+    font-size: 0.875rem;
+}
+
+/* Read-only indicator */
+.info-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #f1f5f9;
+    color: #64748b;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: 1px solid #e2e8f0;
+}
+
+/* Disable cursor pointer on events (no editing) */
+.event,
+.week-event,
+.today-event-item {
+    cursor: default !important;
+}
+
+/* Remove hover effects for non-interactive elements */
+.event:hover,
+.week-event:hover {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Still allow hover on calendar days for navigation */
+.calendar-day:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Modal footer for public view */
+.modal-footer .btn-danger,
+.modal-footer .btn-secondary {
+    display: none !important;
+}
+
+/* Hide settings nav item */
+.nav-item[data-view="settings"] {
+    display: none !important;
+}
+
+/* Responsive adjustments for public view */
+@media (max-width: 768px) {
+    .info-badge {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+    }
+    
+    .public-notice {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+    }
+}
+
+/* Enhanced visual indicators for read-only state */
+.calendar-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    z-index: 10;
+}
+
+/* Public view banner (optional) */
+.public-banner {
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    color: white;
+    padding: 0.5rem 1rem;
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Clean up any admin-specific elements */
+.admin-only {
+    display: none !important;
+}
+
+/* Make sure schedule items don't show edit cursors */
+.week-schedule-item:hover {
+    cursor: default !important;
+    background-color: #f1f5f9 !important;
+    transform: none !important;
+}
+
+/* Admin Portal Access Link */
+.admin-access {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.admin-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border: 1px solid #475569;
+}
+
+.admin-link:hover {
+    background: linear-gradient(135deg, #334155 0%, #475569 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    color: white;
+    text-decoration: none;
+}
+
+.admin-link i {
+    font-size: 0.875rem;
+    opacity: 0.9;
+}
+
+.admin-link span {
+    flex: 1;
+}
+
+/* Alternative header admin link (optional) */
+.header-admin-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    background: rgba(30, 41, 59, 0.1);
+    color: #1e293b;
+    text-decoration: none;
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+}
+
+.header-admin-link:hover {
+    background: rgba(30, 41, 59, 0.15);
+    border-color: #1e293b;
+    color: #1e293b;
+    text-decoration: none;
+}
+
+/* Public badge styling update */
+.public-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    margin-top: 0.75rem;
+}
+
+.public-notice-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+/* Ensure week event colors are properly displayed */
+.week-event.instructional { 
+    background-color: #fbbf24 !important; 
+    color: #1e293b !important;
+}
+
+.week-event.vacation { 
+    background-color: #f97316 !important; 
+    color: white !important;
+}
+
+.week-event.holiday { 
+    background-color: #ef4444 !important; 
+    color: white !important;
+}
+
+.week-event.assessment { 
+    background-color: #22c55e !important; 
+    color: white !important;
+}
+
+.week-event.training { 
+    background-color: #3b82f6 !important; 
+    color: white !important;
+}
+
+.week-event.ib-events { 
+    background-color: #8b5cf6 !important; 
+    color: white !important;
+}
+
+/* Ensure week schedule items have proper styling */
+.week-schedule-item {
+    background-color: #f1f5f9 !important;
+    border: 1px solid #8b5cf6 !important;
+    border-left: 3px solid #8b5cf6 !important;
+    color: #475569 !important;
+}
+
+.week-schedule-item .schedule-title {
+    color: #1e293b !important;
+}
+
+.week-schedule-item .schedule-duration {
+    color: #8b5cf6 !important;
+}
